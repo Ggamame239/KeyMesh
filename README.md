@@ -61,6 +61,17 @@ npm start
 
 กำหนด `NODE_ENV=production` ใน production เพื่อให้ Express ให้บริการไฟล์จาก `dist/`; กำหนดตัวแปร `VITE_FIREBASE_*` ใน environment ตอน build และตัวแปร `FIREBASE_*` ฝั่งเซิร์ฟเวอร์ตอนรัน Cloud Firestore ใช้ฐานข้อมูลเริ่มต้นของโปรเจกต์ จึงไม่ต้องตั้ง `FIREBASE_DATABASE_URL`
 
+### Deploy บน Vercel
+
+Vercel ให้บริการหน้าเว็บจาก `dist/` และเรียก Express API ผ่าน Vercel Function ที่ `api/[...path].js` ตั้ง Build Command เป็น `npm run build` และ Output Directory เป็น `dist` หาก Vercel ตรวจค่าอัตโนมัติไม่พบ
+
+กำหนด environment variables ใน Vercel Project Settings ก่อน deploy:
+
+- ฝั่งเซิร์ฟเวอร์: `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`, `FIREBASE_WEB_API_KEY`, `DEVICE_API_KEY`
+- ฝั่งเว็บ: ตัวแปร `VITE_FIREBASE_*` ตามที่ระบุใน `.env.example`
+
+หลังเพิ่มหรือแก้ environment variables ให้ deploy ใหม่ เพื่อให้ค่าฝั่ง `VITE_FIREBASE_*` ถูกนำไปใช้ตอน build
+
 บน PowerShell หากคำสั่ง `npm` ไม่อยู่ใน PATH ให้ใช้ `npm.cmd run dev`
 
 ## ตัวแปรใน `.env`

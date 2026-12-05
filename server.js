@@ -737,7 +737,11 @@ async function startServer() {
   });
 }
 
-startServer().catch((error) => {
-  console.error('Unable to start Smart Locker:', error);
-  process.exitCode = 1;
-});
+module.exports = app;
+
+if (require.main === module) {
+  startServer().catch((error) => {
+    console.error('Unable to start Smart Locker:', error);
+    process.exitCode = 1;
+  });
+}

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf3ff">
+  <title>แดชบอร์ด | KeyMesh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('keymesh-theme') || 'light'; } catch {}
+  </script>
+  <script type="module" crossorigin src="/assets/dashboard-B85S0eHb.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/assets/theme-nOV2y54K.js">
+  <link rel="modulepreload" crossorigin href="/assets/firebase-client-Dfcde7FM.js">
+  <link rel="stylesheet" crossorigin href="/assets/theme-DYZAZqE_.css">
+</head>
+
+<body class="dashboard-page">
+  <header class="dashboard-header">
+    <div class="dashboard-header-inner">
+      <div class="dashboard-brand"><img src="/assets/logo-DiWNo-ag.svg" alt=""><span class="brand-word">Key<span>Mesh</span></span></div>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">☾</button>
+        <button class="logout-button" id="logout" type="button">ออกจากระบบ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <section class="dashboard-welcome">
+      <p>Smart Locker IoT · Locker Management</p>
+      <h1>สวัสดี, <span id="accountName">กำลังโหลดบัญชี…</span></h1>
+    </section>
+
+    <section class="locker-hero" aria-label="สรุปล็อกเกอร์ของคุณ">
+      <div class="locker-hero-copy">
+        <p>ตู้ล็อกเกอร์ของฉัน</p>
+        <strong id="lockerCount">—</strong>
+        <span id="ownership">กำลังโหลดข้อมูลล็อกเกอร์…</span>
+      </div>
+      <img src="/assets/logo-DiWNo-ag.svg" alt="" aria-hidden="true">
+    </section>
+
+    <section class="account-strip">
+      <div class="account-icon" id="accountInitial">K</div>
+      <div class="account-info">
+        <b id="accountEmail">บัญชี KeyMesh</b>
+        <p>สถานะบัญชี RFID</p>
+      </div>
+      <div class="rfid-state" id="rfidState">กำลังตรวจสอบ…</div>
+    </section>
+
+    <section class="dashboard-panel">
+      <div class="rfid-banner">
+        <div class="rfid-banner-icon" aria-hidden="true">◉</div>
+        <div>
+          <b>ระบบ RFID พร้อมใช้งาน</b>
+          <p>จัดการสถานะและควบคุมช่องล็อกเกอร์ของคุณ</p>
+        </div>
+        <div class="online">เชื่อมต่อ</div>
+      </div>
+      <div class="dashboard-content">
+        <h2>สถานะช่องล็อกเกอร์</h2>
+        <div class="lockers" id="lockers"></div>
+        <div class="status">สถานะระบบ: <span id="message">กำลังโหลดข้อมูลจาก Firebase...</span></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const token = localStorage.getItem('lockerToken');
+    if (!token) location.replace('/');
+
+    const lockers = document.querySelector('#lockers');
+    const message = document.querySelector('#message');
+    const accountName = document.querySelector('#accountName');
+    const ownership = document.querySelector('#ownership');
+    const lockerCount = document.querySelector('#lockerCount');
+
+    async function request(url, opts = {}) {
+      const response = await fetch(url, {
+        ...opts,
+        headers: { ...opts.headers, Authorization: `Bearer ${token}` },
+      });
+      const data = await response.json();
+      if (response.status === 401) {
+        localStorage.removeItem('lockerToken');
+        location.replace('/');
+      }
+      if (!response.ok) throw new Error(data.message);
+      return data;
+    }
+
+    function draw(data) {
+      lockers.innerHTML = '';
+      const entries = Object.entries(data);
+      lockerCount.textContent = entries.length;
+      if (!entries.length) {
+        lockers.innerHTML = '<p class="empty">คุณยังไม่มีล็อกเกอร์ที่ผูกกับบัญชี</p>';
+        return;
+      }
+      for (const [id, locker] of entries) {
+        const open = locker.state === 'open';
+        lockers.insertAdjacentHTML(
+          'beforeend',
+          `<article class="locker ${open ? 'open' : ''}"><div class="top"><b class="number">${String(id).padStart(2, '0')}</b><span class="badge">${open ? 'เปิดอยู่' : 'ล็อกอยู่'}</span></div><h3>ล็อกเกอร์ช่อง ${id}</h3><p>${open ? 'กรุณาปิดประตูหลังใช้งาน' : 'พร้อมให้บริการ'}</p><button class="control" data-id="${id}" data-action="${open ? 'lock' : 'unlock'}">${open ? 'ล็อกช่องนี้' : 'ปลดล็อกช่องนี้'}</button></article>`,
+        );
+      }
+      document.querySelectorAll('.control').forEach((button) => {
+        button.onclick = () => command(button.dataset.id, button.dataset.action);
+      });
+    }
+
+    async function command(lockerId, action) {
+      try {
+        message.textContent = 'กำลังส่งคำสั่งไปยังตู้...';
+        const data = await request(`/api/lockers/${lockerId}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action }),
+        });
+        draw(data.lockers);
+        message.textContent = `ส่งคำสั่ง${action === 'unlock' ? 'ปลดล็อก' : 'ล็อก'}ช่อง ${lockerId} แล้ว`;
+      } catch (error) {
+        message.textContent = error.message;
+      }
+    }
+
+    request('/api/me').then((data) => {
+      if (data.profile.rfidStatus === 'pending') {
+        location.replace('/rfid-enroll.html');
+        return;
+      }
+      const username = data.profile.username || data.profile.email || 'บัญชีผู้ใช้';
+      accountName.textContent = username;
+      document.querySelector('#accountInitial').textContent = username.charAt(0).toUpperCase();
+      document.querySelector('#accountEmail').textContent = data.profile.email || username;
+      const verified = data.profile.rfidStatus === 'verified';
+      const rfidState = document.querySelector('#rfidState');
+      rfidState.textContent = verified ? 'ยืนยัน RFID แล้ว' : 'ยังไม่ได้ยืนยัน RFID';
+      rfidState.classList.toggle('verified', verified);
+      ownership.textContent = data.ownedLockerIds.length
+        ? data.ownedLockerIds.map((id) => `ช่อง ${id}`).join(' · ')
+        : 'ยังไม่มีช่องที่ผูกกับบัญชี';
+    }).catch((error) => {
+      message.textContent = error.message;
+    });
+
+    request('/api/lockers').then((data) => {
+      draw(data.lockers);
+      message.textContent = 'เชื่อมต่อ Firebase สำเร็จ';
+    }).catch((error) => {
+      message.textContent = error.message;
+    });
+  </script>
+</body>
+
+</html>

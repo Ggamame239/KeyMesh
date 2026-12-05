@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf3ff">
+  <title>สมัครสมาชิก | KeyMesh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/theme.css">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('keymesh-theme') || 'light'; } catch {}
+  </script>
+</head>
+
+<body>
+  <button class="theme-toggle auth-theme" type="button" data-theme-toggle aria-label="Switch theme">☾</button>
+  <main class="auth-page">
+    <form class="auth-card auth-form" id="registerForm">
+      <div class="auth-brand">
+        <img src="/assets/logo.svg" alt="">
+        <strong>Key<span>Mesh</span></strong>
+        <p>สร้างบัญชีเพื่อเริ่มใช้งาน Smart Locker</p>
+      </div>
+      <h1 class="auth-heading">สร้างบัญชีใหม่</h1>
+      <p class="auth-subtitle">กรอกข้อมูลเพื่อสมัครสมาชิก KeyMesh</p>
+
+      <label for="username">ชื่อผู้ใช้</label>
+      <div class="auth-input">
+        <span class="field-icon" aria-hidden="true">●</span>
+        <input id="username" minlength="3" maxlength="30" autocomplete="username" placeholder="Username" required>
+      </div>
+
+      <label for="email">อีเมล</label>
+      <div class="auth-input">
+        <span class="field-icon" aria-hidden="true">✉</span>
+        <input id="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+      </div>
+
+      <label for="password">รหัสผ่าน</label>
+      <div class="auth-input">
+        <span class="field-icon" aria-hidden="true">▣</span>
+        <input id="password" type="password" minlength="6" autocomplete="new-password" placeholder="อย่างน้อย 6 ตัวอักษร" required>
+        <button type="button" class="toggle-password" data-target="password">แสดง</button>
+      </div>
+
+      <label for="confirmPassword">ยืนยันรหัสผ่าน</label>
+      <div class="auth-input">
+        <span class="field-icon" aria-hidden="true">▣</span>
+        <input id="confirmPassword" type="password" minlength="6" autocomplete="new-password" placeholder="กรอกรหัสผ่านอีกครั้ง" required>
+        <button type="button" class="toggle-password" data-target="confirmPassword">แสดง</button>
+      </div>
+
+      <button class="auth-submit" type="submit" style="margin-top:20px">สมัครสมาชิก <span aria-hidden="true">→</span></button>
+      <p class="auth-hint">หลังสมัคร โปรดแตะบัตร RFID ภายใน 60 วินาที มิฉะนั้นระบบจะลบบัญชีที่ยังไม่ได้ยืนยัน (ยกเว้นบัญชี test)</p>
+      <p class="auth-error" id="error" role="alert"></p>
+      <p class="auth-switch">มีบัญชีอยู่แล้ว?<a class="auth-link" href="/">เข้าสู่ระบบ</a></p>
+    </form>
+  </main>
+  <script type="module" src="/src/register.js"></script>
+</body>
+
+</html>

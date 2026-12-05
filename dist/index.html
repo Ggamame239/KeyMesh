@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf3ff">
+  <title>เข้าสู่ระบบ | KeyMesh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('keymesh-theme') || 'light'; } catch {}
+  </script>
+  <script type="module" crossorigin src="/assets/index-DtdxDTYq.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/assets/theme-nOV2y54K.js">
+  <link rel="modulepreload" crossorigin href="/assets/firebase-client-Dfcde7FM.js">
+  <link rel="stylesheet" crossorigin href="/assets/theme-DYZAZqE_.css">
+</head>
+
+<body>
+  <button class="theme-toggle auth-theme" type="button" data-theme-toggle aria-label="Switch theme">☾</button>
+  <main class="auth-page">
+    <form class="auth-card auth-form" id="loginForm">
+      <div class="auth-brand">
+        <img src="/assets/logo-DiWNo-ag.svg" alt="">
+        <strong>Key<span>Mesh</span></strong>
+        <p>Smart Locker IoT · Your identity. Your access.</p>
+      </div>
+      <h1 class="auth-heading">ยินดีต้อนรับกลับ</h1>
+      <p class="auth-subtitle">เข้าสู่ระบบเพื่อจัดการตู้ล็อกเกอร์ของคุณ</p>
+
+      <label for="identifier">อีเมลหรือชื่อผู้ใช้</label>
+      <div class="auth-input">
+        <span class="field-icon" aria-hidden="true">✉</span>
+        <input id="identifier" type="text" autocomplete="username" placeholder="Email หรือ Username" required>
+      </div>
+
+      <label for="password">รหัสผ่าน</label>
+      <div class="auth-input">
+        <span class="field-icon" aria-hidden="true">▣</span>
+        <input id="password" type="password" autocomplete="current-password" placeholder="กรอกรหัสผ่าน" required>
+        <button type="button" class="toggle-password" data-target="password">แสดง</button>
+      </div>
+
+      <div class="auth-options">
+        <label><input type="checkbox" id="rememberMe"> จดจำฉัน</label>
+        <a class="auth-link" href="/forgot-password.html">ลืมรหัสผ่าน?</a>
+      </div>
+      <button class="auth-submit" type="submit">เข้าสู่ระบบ <span aria-hidden="true">→</span></button>
+      <p class="auth-error" id="error" role="alert"></p>
+      <p class="auth-switch">ยังไม่มีบัญชี?<a class="auth-link" href="/register.html">สมัครสมาชิก</a></p>
+    </form>
+  </main>
+</body>
+
+</html>
